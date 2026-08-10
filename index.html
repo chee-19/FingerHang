@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101613">
+  <title>FingerHang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <span class="logo-mark" aria-hidden="true">CW</span>
+      <div>
+        <h1>Finger Hang</h1>
+        <p>Hang stronger, one set at a time.</p>
+      </div>
+      <label class="sound-toggle" for="sound-enabled">
+        <input id="sound-enabled" type="checkbox" checked>
+        <span id="sound-label">Sound on</span>
+      </label>
+    </header>
+
+    <section id="setup-screen" class="screen" aria-labelledby="setup-title">
+      <div class="card setup-card">
+        <h2 id="setup-title">Build a workout</h2>
+        <form id="workout-form" novalidate>
+          <label for="workout-name">Workout name</label>
+          <input id="workout-name" name="name" type="text" maxlength="50" placeholder="Morning hangs" required>
+
+          <div class="field-grid">
+            <div>
+              <label for="hang-duration">Hang <span>seconds</span></label>
+              <input id="hang-duration" name="hangDuration" type="number" inputmode="numeric" min="1" step="1" placeholder="10" required>
+            </div>
+            <div>
+              <label for="rest-duration">Rest <span>seconds</span></label>
+              <input id="rest-duration" name="restDuration" type="number" inputmode="numeric" min="1" step="1" placeholder="30" required>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div>
+              <label for="rep-count">Reps <span>per set</span></label>
+              <input id="rep-count" name="reps" type="number" inputmode="numeric" min="1" step="1" placeholder="3" required>
+            </div>
+            <div>
+              <label for="set-count">Sets <span>total</span></label>
+              <input id="set-count" name="sets" type="number" inputmode="numeric" min="1" step="1" placeholder="5" required>
+            </div>
+          </div>
+
+          <label for="recovery-duration">Recovery <span>seconds between sets</span></label>
+          <input id="recovery-duration" name="recoveryDuration" type="number" inputmode="numeric" min="1" step="1" placeholder="60" required>
+
+          <p id="duration-preview" class="duration-preview">Enter workout values to see the estimated duration.</p>
+          <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Start workout</button>
+            <button id="save-workout" class="button secondary" type="button">Save workout</button>
+            <button id="cancel-edit" class="button quiet" type="button" hidden>Cancel editing</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="saved-section" aria-labelledby="saved-title">
+        <div class="section-heading">
+          <h2 id="saved-title">Saved workouts</h2>
+          <span id="saved-count" class="count-badge">0</span>
+        </div>
+        <div id="saved-workouts" class="saved-list"></div>
+        <p id="empty-state" class="empty-state">No saved workouts yet.</p>
+      </section>
+    </section>
+
+    <section id="timer-screen" class="screen timer-screen" aria-labelledby="phase-label" hidden>
+      <p id="timer-workout-name" class="timer-workout-name"></p>
+      <div id="phase-label" class="phase-label">HANG</div>
+      <div id="timer-display" class="timer-display" role="timer" aria-live="off">0:00</div>
+      <div class="progress-display">
+        <p id="set-display">Set 1 of 1</p>
+        <p id="rep-display">Rep 1 of 1</p>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Workout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div id="timer-controls" class="timer-controls">
+        <button id="pause-resume" class="button timer-primary" type="button">Pause</button>
+        <button id="reset-workout" class="button timer-secondary" type="button">Reset</button>
+      </div>
+      <section id="completion-summary" class="completion-summary" aria-labelledby="completion-title" hidden>
+        <h2 id="completion-title">Workout Complete</h2>
+        <p id="summary-name" class="summary-name"></p>
+        <dl>
+          <div><dt>Total Time</dt><dd id="summary-total-time"></dd></div>
+          <div><dt>Total Hang Time</dt><dd id="summary-hang-time"></dd></div>
+          <div><dt>Reps Completed</dt><dd id="summary-reps"></dd></div>
+          <div><dt>Sets Completed</dt><dd id="summary-sets"></dd></div>
+        </dl>
+        <button id="done-workout" class="button primary" type="button">Done</button>
+      </section>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
